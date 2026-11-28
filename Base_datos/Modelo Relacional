@@ -15,3 +15,8 @@ Medicion_caida (cod_sensor [PK, FK], Fecha [PK], Hora [PK], Fuerza_imp, Caida_co
 Medicion_oxim (cod_sensor [PK, FK], Fecha [PK], Hora [PK], Nivel_SpO2)
 
 Alarma (Num_serie [PK, FK], Fecha [PK], Hora [PK], Tipo_alerta, Mensaje, Atendida)
+
+
+[PK]: Llave Primaria (Primary Key).
+[FK]: Llave Foránea (Foreign Key).
+[AI]: Autoincrementable (Auto Increment).
