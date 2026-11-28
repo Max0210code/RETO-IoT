@@ -1,0 +1,17 @@
+usuario (Num_Usuario [PK, AI], Nombre, Apellido_Pat, Apellido_Mat, Fecha_Nac, Sexo, Peso_Kg, Estatura_Cm, Fecha_Registro)
+
+Contacto_Emergencia (Telefono [PK], Num_Usuario [FK], Nombre, Parentesco)
+
+Dispositivo (Num_serie [PK], Num_Usuario [FK], Nombre, Ubi_Corp, Fecha_Alta, Activo)
+
+Sensor (cod_sensor [PK], Num_serie [FK], Modelo, Activo)
+
+Medicion_temp (cod_sensor [PK, FK], Fecha [PK], Hora [PK], Temp_C)
+
+Medicion_Frec (cod_sensor [PK, FK], Fecha [PK], Hora [PK], Latidos_BPM)
+
+Medicion_caida (cod_sensor [PK, FK], Fecha [PK], Hora [PK], Fuerza_imp, Caida_conf)
+
+Medicion_oxim (cod_sensor [PK, FK], Fecha [PK], Hora [PK], Nivel_SpO2)
+
+Alarma (Num_serie [PK, FK], Fecha [PK], Hora [PK], Tipo_alerta, Mensaje, Atendida)
