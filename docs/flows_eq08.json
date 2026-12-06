@@ -1,0 +1,610 @@
+[
+    {
+        "id": "9c5fc888eee2c682",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "tab_monitoreo",
+        "type": "tab",
+        "label": "Dashboard Salud eq08",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "broker_hivemq",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Publico",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true
+    },
+    {
+        "id": "db_config_reto",
+        "type": "MySQLdatabase",
+        "name": "XAMPP base_reto",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "base_reto",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "tab_ui_salud",
+        "type": "ui_tab",
+        "name": "Monitoreo Salud - Equipo 08",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "grp_vitales",
+        "type": "ui_group",
+        "name": "1. Signos Vitales en Tiempo Real",
+        "tab": "tab_ui_salud",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "grp_caidas",
+        "type": "ui_group",
+        "name": "2. Detección de Caídas y Alertas",
+        "tab": "tab_ui_salud",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "grp_graficas",
+        "type": "ui_group",
+        "name": "3. Tendencias Biomédicas",
+        "tab": "tab_ui_salud",
+        "order": 3,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "1ade4fee04074cd2",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "mqtt_in_eq08",
+        "type": "mqtt in",
+        "z": "tab_monitoreo",
+        "name": "MQTT eq08",
+        "topic": "reto2026/eq08/data.",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "broker_hivemq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 110,
+        "y": 240,
+        "wires": [
+            [
+                "func_separar_datos",
+                "func_sql_mysql",
+                "debug_entrada",
+                "e2198ea8199d95e3"
+            ]
+        ]
+    },
+    {
+        "id": "inject_prueba",
+        "type": "inject",
+        "z": "tab_monitoreo",
+        "name": "Simular Caída (Prueba)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"id_dispositivo\":\"eq08\",\"marca_tiempo\":1735689615,\"spo2\":93.5,\"frecuencia_bpm\":115,\"temp_c\":36.8,\"fuerza_imp\":3.20,\"caida_conf\":true,\"alarma\":true}",
+        "payloadType": "json",
+        "x": 140,
+        "y": 140,
+        "wires": [
+            [
+                "func_separar_datos",
+                "func_sql_mysql",
+                "debug_entrada",
+                "e2198ea8199d95e3"
+            ]
+        ]
+    },
+    {
+        "id": "debug_entrada",
+        "type": "debug",
+        "z": "tab_monitoreo",
+        "name": "JSON Recibido",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 360,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "func_separar_datos",
+        "type": "function",
+        "z": "tab_monitoreo",
+        "name": "Separar Variables UI",
+        "func": "const d = msg.payload;\n\nlet mSpo2 = { payload: Number(d.spo2) || 0 };\nlet mBpm  = { payload: Number(d.frecuencia_bpm) || 0 };\nlet mTemp = { payload: Number(d.temp_c) || 0 };\nlet mImp  = { payload: Number(d.fuerza_imp) || 0 };\n\nlet mCaida = { \n    payload: d.caida_conf ? \"¡CAÍDA DETECTADA!\" : \"NORMAL\",\n    color: d.caida_conf ? \"#ff3b30\" : \"#34c759\"\n};\n\nlet mAlarma = null;\nif (d.alarma === true) {\n    let motivo = d.caida_conf ? \"Caída brusca detectada (\" + d.fuerza_imp + \" G)\" : \"Signos vitales fuera de rango normal\";\n    mAlarma = { payload: \"ALERTA [\" + d.id_dispositivo + \"]: \" + motivo };\n}\n\nreturn [mSpo2, mBpm, mTemp, mImp, mCaida, mAlarma];",
+        "outputs": 6,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 240,
+        "wires": [
+            [
+                "ui_gauge_spo2"
+            ],
+            [
+                "ui_gauge_bpm",
+                "ui_chart_bpm"
+            ],
+            [
+                "ui_gauge_temp",
+                "ui_chart_temp"
+            ],
+            [
+                "ui_chart_imp"
+            ],
+            [
+                "ui_text_caida"
+            ],
+            [
+                "ui_toast_alerta"
+            ]
+        ]
+    },
+    {
+        "id": "ui_gauge_spo2",
+        "type": "ui_gauge",
+        "z": "tab_monitoreo",
+        "name": "Gauge SpO2",
+        "group": "grp_vitales",
+        "order": 1,
+        "width": 4,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Oxigenación (SpO2)",
+        "label": "%",
+        "format": "{{value}}",
+        "min": "80",
+        "max": "100",
+        "colors": [
+            "#ca3838",
+            "#e6e600",
+            "#00b500"
+        ],
+        "seg1": "90",
+        "seg2": "95",
+        "x": 650,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "ui_gauge_bpm",
+        "type": "ui_gauge",
+        "z": "tab_monitoreo",
+        "name": "Gauge BPM",
+        "group": "grp_vitales",
+        "order": 2,
+        "width": 4,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Frecuencia Cardíaca",
+        "label": "lpm",
+        "format": "{{value}}",
+        "min": "40",
+        "max": "160",
+        "colors": [
+            "#e6e600",
+            "#00b500",
+            "#ca3838"
+        ],
+        "seg1": "60",
+        "seg2": "100",
+        "x": 650,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "ui_gauge_temp",
+        "type": "ui_gauge",
+        "z": "tab_monitoreo",
+        "name": "Gauge Temp",
+        "group": "grp_vitales",
+        "order": 3,
+        "width": 4,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Temperatura Corporal",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": "34",
+        "max": "41",
+        "colors": [
+            "#3399ff",
+            "#00b500",
+            "#ca3838"
+        ],
+        "seg1": "36.0",
+        "seg2": "37.2",
+        "x": 650,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "ui_chart_bpm",
+        "type": "ui_chart",
+        "z": "tab_monitoreo",
+        "name": "Gráfica BPM",
+        "group": "grp_graficas",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "label": "Historial Frecuencia Cardíaca (lpm)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "Esperando lecturas...",
+        "dot": true,
+        "ymin": "40",
+        "ymax": "160",
+        "removeOlder": "15",
+        "removeOlderPoints": "50",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "colors": [
+            "#1f77b4"
+        ],
+        "outputs": 1,
+        "x": 650,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_chart_temp",
+        "type": "ui_chart",
+        "z": "tab_monitoreo",
+        "name": "Gráfica Temp",
+        "group": "grp_graficas",
+        "order": 2,
+        "width": 6,
+        "height": 4,
+        "label": "Historial Temperatura (°C)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "Esperando lecturas...",
+        "dot": true,
+        "ymin": "34",
+        "ymax": "41",
+        "removeOlder": "15",
+        "removeOlderPoints": "50",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "colors": [
+            "#ff7f0e"
+        ],
+        "outputs": 1,
+        "x": 650,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_chart_imp",
+        "type": "ui_chart",
+        "z": "tab_monitoreo",
+        "name": "Gráfica Impacto",
+        "group": "grp_caidas",
+        "order": 2,
+        "width": 8,
+        "height": 4,
+        "label": "Fuerza de Impacto Acelerómetro (G)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "Esperando lecturas...",
+        "dot": true,
+        "ymin": "0",
+        "ymax": "5",
+        "removeOlder": "15",
+        "removeOlderPoints": "50",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "colors": [
+            "#d62728"
+        ],
+        "outputs": 1,
+        "x": 660,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_text_caida",
+        "type": "ui_text",
+        "z": "tab_monitoreo",
+        "group": "grp_caidas",
+        "order": 1,
+        "width": 4,
+        "height": 4,
+        "name": "Estado Caída",
+        "label": "Estado del Paciente:",
+        "format": "<font color=\"{{msg.color}}\" size=\"5\"><b>{{msg.payload}}</b></font>",
+        "layout": "col-center",
+        "x": 650,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "ui_toast_alerta",
+        "type": "ui_toast",
+        "z": "tab_monitoreo",
+        "position": "top right",
+        "displayTime": "6",
+        "highlight": "#ff0000",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "topic": "¡EMERGENCIA DETECTADA!",
+        "name": "Notificación Alarma",
+        "x": 670,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "func_sql_mysql",
+        "type": "function",
+        "z": "tab_monitoreo",
+        "name": "Generar INSERTs MySQL",
+        "func": "const d = msg.payload;\nconst ahora = new Date();\nconst fecha = ahora.toISOString().slice(0, 10);\nconst hora  = ahora.toTimeString().slice(0, 8);\nconst dev   = d.id_dispositivo || 'eq08';\n\nlet queries = [];\n\nqueries.push(`INSERT IGNORE INTO medicion_oxim (cod_sensor, Fecha, Hora, Nivel_SpO2) VALUES ('SENS_OXIM_08', '${fecha}', '${hora}', ${Number(d.spo2) || 0});`);\nqueries.push(`INSERT IGNORE INTO medicion_frec (cod_sensor, Fecha, Hora, Latidos_BPM) VALUES ('SENS_FREC_08', '${fecha}', '${hora}', ${parseInt(d.frecuencia_bpm) || 0});`);\nqueries.push(`INSERT IGNORE INTO medicion_temp (cod_sensor, Fecha, Hora, Temp_C) VALUES ('SENS_TEMP_08', '${fecha}', '${hora}', ${Number(d.temp_c) || 0});`);\nqueries.push(`INSERT IGNORE INTO medicion_caida (cod_sensor, Fecha, Hora, Fuerza_imp, Caida_conf) VALUES ('SENS_CAID_08', '${fecha}', '${hora}', ${Number(d.fuerza_imp) || 0}, ${d.caida_conf ? 1 : 0});`);\n\nif (d.alarma === true) {\n    let tipo = d.caida_conf ? 'Caida' : 'Signos Vitales';\n    let msj  = `Alerta en ${dev}: SpO2=${d.spo2}%, BPM=${d.frecuencia_bpm}, Temp=${d.temp_c}C, Impacto=${d.fuerza_imp}G`;\n    queries.push(`INSERT IGNORE INTO alarma (Num_serie, Fecha, Hora, Tipo_alerta, Mensaje, Atendida) VALUES ('${dev}', '${fecha}', '${hora}', '${tipo}', '${msj}', 0);`);\n}\n\nreturn [queries.map(q => ({ topic: q }))];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 480,
+        "wires": [
+            [
+                "mysql_base_reto"
+            ]
+        ]
+    },
+    {
+        "id": "mysql_base_reto",
+        "type": "mysql",
+        "z": "tab_monitoreo",
+        "mydb": "db_config_reto",
+        "name": "MySQL base_reto",
+        "x": 660,
+        "y": 480,
+        "wires": [
+            [
+                "0bea2041ef4fce2d"
+            ]
+        ]
+    },
+    {
+        "id": "0bea2041ef4fce2d",
+        "type": "debug",
+        "z": "tab_monitoreo",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "e2198ea8199d95e3",
+        "type": "function",
+        "z": "tab_monitoreo",
+        "name": "Alerta_Telegram",
+        "func": "const d = msg.payload;\n\nconst TOKEN = \"9188112995:AAFEXT2PnhINoSGeSqrgfE_jjia9LrnbuxU\";\nconst CHAT_ID_MEDICIONES = \"8237985765\";\nconst CHAT_ID_ALARMAS = \"-1005652468827\"\n\nconst esAlarma = (d.alarma === true);\nconst destino  = esAlarma ? CHAT_ID_ALARMAS : CHAT_ID_MEDICIONES;\n\nlet encabezado = \"✅ Nueva medición (Normal)\";\nif (esAlarma) {\n    const tipo = d.caida_conf ? \"CAÍDA DETECTADA\" : \"SIGNOS VITALES ANORMALES\";\n    encabezado = `🚨 ALERTA: ${tipo}`;\n}\n\nconst texto = `${encabezado}\\n` +\n              `Dispositivo: ${d.id_dispositivo || \"eq08\"}\\n` +\n              `SpO2: ${d.spo2}%\\n` +\n              `BPM: ${d.frecuencia_bpm} lpm\\n` +\n              `Temp: ${d.temp_c} °C\\n` +\n              `Impacto: ${d.fuerza_imp} G`;\n\nmsg.url = `https://api.telegram.org/bot${TOKEN}/sendMessage`;\nmsg.headers = { \"Content-Type\": \"application/json\" };\nmsg.payload = {\n    chat_id: destino,\n    text: texto\n};\n\nreturn msg;\n// 9188112995:AAFEXT2PnhINoSGeSqrgfE_jjia9LrnbuxU\"\n// \"8237985765\"",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 160,
+        "wires": [
+            [
+                "195cdb13f21781f8"
+            ]
+        ]
+    },
+    {
+        "id": "195cdb13f21781f8",
+        "type": "http request",
+        "z": "tab_monitoreo",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 630,
+        "y": 80,
+        "wires": [
+            [
+                "a9e876a63b91247a"
+            ]
+        ]
+    },
+    {
+        "id": "a9e876a63b91247a",
+        "type": "debug",
+        "z": "tab_monitoreo",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "f4307993bd209979",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-mysql": "3.0.3",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
